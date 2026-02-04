@@ -1,0 +1,39 @@
+# Arquivos de dependências
+node_modules/
+yarn-error.log
+package-lock.json
+
+# Arquivos do Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/playwright-results/
+
+# Traces e Screenshots
+*.trace.zip
+screenshots/
+videos/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/

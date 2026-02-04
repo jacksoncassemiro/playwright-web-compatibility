@@ -1,0 +1,42 @@
+{
+	"name": "playwright-web-compatibility",
+	"version": "2.0.0",
+	"description": "Inspeção visual e testes em múltiplos navegadores com Playwright",
+	"main": "index.js",
+	"scripts": {
+		"setup": "yarn install && npx playwright install --with-deps",
+		"chrome": "npx playwright test tests/inspect.test.ts --headed --project=chromium",
+		"chrome-s": "npx playwright test tests/inspect.test.ts --headed --project=mobile-s-chrome",
+		"chrome-s-land": "npx playwright test tests/inspect.test.ts --headed --project=mobile-s-chrome-landscape",
+		"chrome-m": "npx playwright test tests/inspect.test.ts --headed --project=mobile-m-chrome",
+		"chrome-m-land": "npx playwright test tests/inspect.test.ts --headed --project=mobile-m-chrome-landscape",
+		"chrome-l": "npx playwright test tests/inspect.test.ts --headed --project=mobile-l-chrome",
+		"chrome-l-land": "npx playwright test tests/inspect.test.ts --headed --project=mobile-l-chrome-landscape",
+		"chrome-tab": "npx playwright test tests/inspect.test.ts --headed --project=tablet-chrome",
+		"chrome-tab-land": "npx playwright test tests/inspect.test.ts --headed --project=tablet-chrome-landscape",
+		"firefox": "npx playwright test tests/inspect.test.ts --headed --project=firefox",
+		"safari": "npx playwright test tests/inspect.test.ts --headed --project=webkit",
+		"safari-s": "npx playwright test tests/inspect.test.ts --headed --project=mobile-s-safari",
+		"safari-s-land": "npx playwright test tests/inspect.test.ts --headed --project=mobile-s-safari-landscape",
+		"safari-m": "npx playwright test tests/inspect.test.ts --headed --project=mobile-m-safari",
+		"safari-m-land": "npx playwright test tests/inspect.test.ts --headed --project=mobile-m-safari-landscape",
+		"safari-l": "npx playwright test tests/inspect.test.ts --headed --project=mobile-l-safari",
+		"safari-l-land": "npx playwright test tests/inspect.test.ts --headed --project=mobile-l-safari-landscape",
+		"safari-tab": "npx playwright test tests/inspect.test.ts --headed --project=tablet-safari",
+		"safari-tab-land": "npx playwright test tests/inspect.test.ts --headed --project=tablet-safari-landscape"
+	},
+	"keywords": [
+		"playwright",
+		"testing",
+		"browser-testing",
+		"cross-browser",
+		"web-compatibility",
+		"visual-testing"
+	],
+	"author": "",
+	"license": "MIT",
+	"devDependencies": {
+		"@playwright/test": "^1.49.0",
+		"@types/node": "^25.2.0"
+	}
+}
