@@ -5,6 +5,8 @@
 	"main": "index.js",
 	"scripts": {
 		"setup": "yarn install && npx playwright install --with-deps",
+		"branded-chrome": "npx playwright test tests/inspect.test.ts --headed --project=google-chrome",
+		"branded-edge": "npx playwright test tests/inspect.test.ts --headed --project=microsoft-edge",
 		"chrome": "npx playwright test tests/inspect.test.ts --headed --project=chromium",
 		"chrome-s": "npx playwright test tests/inspect.test.ts --headed --project=mobile-s-chrome",
 		"chrome-s-land": "npx playwright test tests/inspect.test.ts --headed --project=mobile-s-chrome-landscape",

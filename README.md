@@ -49,6 +49,20 @@ yarn firefox
 yarn safari
 ```
 
+### Desktop - Navegadores Branded (Opcional)
+
+Para testar com **Google Chrome ou Microsoft Edge reais** (se já instalados no seu PC):
+
+```bash
+# Google Chrome (versão oficial instalada no sistema)
+yarn branded-chrome
+
+# Microsoft Edge (versão oficial instalada no sistema)
+yarn branded-edge
+```
+
+> **Nota**: Esses comandos usam os navegadores já instalados no seu PC. Se não tiver, veja o guia [BROWSERS.md](BROWSERS.md).
+
 ### Mobile & Tablet
 
 Padrão: `navegador-tamanho-orientacao`
@@ -88,6 +102,14 @@ Você pode:
 - ✅ Verificar layout responsivo
 - ✅ Inspecionar elementos
 
+> **⚠️ Problema conhecido - Layout Desktop:**
+>
+> Ao abrir navegadores em modo desktop, o site pode não estar centralizado corretamente na janela. Este é um comportamento conhecido relacionado à emulação de viewport em modo headed.
+>
+> **Solução:** Abra o DevTools (F12) e ative o modo de visualização responsiva (Ctrl+Shift+M / Cmd+Shift+M), depois ajuste o viewport para a resolução desejada. Isso corrige o alinhamento do layout.
+>
+> Referência: [Playwright Issue #33566](https://github.com/microsoft/playwright/issues/33566) - Discussões relacionadas a viewport em modo headed.
+
 ### 🔥 Comparar Navegadores Lado a Lado
 
 Abra **múltiplos terminais** simultaneamente:
@@ -115,6 +137,8 @@ Testamos apenas as **3 engines principais**:
 - **Firefox** (Gecko) → Firefox
 - **WebKit** → Safari no macOS/iOS
 
+Para entender a diferença entre **Chromium vs Chrome/Edge branded**, consulte o [Guia de Navegadores](BROWSERS.md).
+
 ## 🧪 Testes Automatizados?
 
 Este repositório é apenas para **inspeção visual manual**.
@@ -123,6 +147,7 @@ Para testes automatizados (asserções, CI/CD, etc), adicione o Playwright **no 
 
 ## 📚 Referências
 
+- [Guia de Navegadores](BROWSERS.md) - Detalhes sobre Chromium vs Chrome/Edge
 - [Test Your Site in Every Browser - Joy of Code](https://joyofcode.xyz/test-your-site-in-every-browser)
 - [Playwright Docs](https://playwright.dev/)
 

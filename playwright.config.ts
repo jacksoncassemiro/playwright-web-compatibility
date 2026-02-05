@@ -1,19 +1,41 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Config minimalista para aparecer na extensão VS Code
+ * Configuração Playwright - Múltiplos Navegadores
+ *
+ * - Chromium, Firefox, WebKit → Instalados com `yarn setup`
+ * - Google Chrome / Edge → Usam versões do sistema (via channel)
+ *
+ * Docs: https://playwright.dev/docs/browsers
  */
+
 export default defineConfig({
 	projects: [
-		// Desktop (redimensionável manualmente)
+		// Desktop - Chromium (padrão)
 		{
 			name: "chromium",
 			use: { ...devices["Desktop Chrome"] },
 		},
+
+		// Desktop - Google Chrome (usa Chrome do sistema se instalado)
+		{
+			name: "google-chrome",
+			use: { ...devices["Desktop Chrome"], channel: "chrome" },
+		},
+
+		// Desktop - Microsoft Edge (usa Edge do sistema se instalado)
+		{
+			name: "microsoft-edge",
+			use: { ...devices["Desktop Edge"], channel: "msedge" },
+		},
+
+		// Desktop - Firefox
 		{
 			name: "firefox",
 			use: { ...devices["Desktop Firefox"] },
 		},
+
+		// Desktop - WebKit (Safari)
 		{
 			name: "webkit",
 			use: { ...devices["Desktop Safari"] },

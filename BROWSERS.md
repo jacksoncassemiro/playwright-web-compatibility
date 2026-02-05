@@ -1,0 +1,151 @@
+# Guia de Navegadores - Referência Técnica
+
+> **Dica:** Para uso básico e scripts, consulte o [README.md](README.md). Este guia foca em detalhes técnicos.
+
+Documentação oficial: https://playwright.dev/docs/browsers
+
+---
+
+## Diferença: Chromium vs Chrome/Edge Branded
+
+### Chromium (padrão - `yarn chrome`)
+
+**O que é:**
+
+- Versão open-source mantida pelo Playwright
+- Sempre uma versão **à frente** (N+1) do Chrome comercial
+
+**Quando usar:**
+
+- ✅ Desenvolvimento diário
+- ✅ CI/CD
+- ✅ Detectar problemas antes do lançamento oficial
+
+**Instalação:** Automática com `yarn setup`
+
+---
+
+### Google Chrome / Microsoft Edge Branded
+
+**O que são:**
+
+- Navegadores **reais** instalados no seu sistema
+- Playwright os acessa via `channel` no config
+
+**Quando usar:**
+
+- Testes de **regressão** (validar versão Stable atual)
+- **Codecs de mídia proprietários** (licenciamento específico)
+- **Políticas enterprise** (Edge corporativo)
+
+**Ref:** https://playwright.dev/docs/browsers#when-to-use-google-chrome--microsoft-edge-and-when-not-to
+
+---
+
+## Instalação Chrome/Edge Branded
+
+### ✅ Se já está instalado no PC
+
+Playwright detecta automaticamente. Basta rodar `yarn branded-chrome` ou `yarn branded-edge`.
+
+### ❌ Se não está instalado
+
+**Opção 1 - Como usuário (recomendado):**
+
+- Chrome: https://www.google.com/chrome/
+- Edge: https://www.microsoft.com/edge
+
+**Opção 2 - Via Playwright:**
+
+```bash
+npx playwright install chrome
+npx playwright install msedge
+```
+
+⚠️ **Nota:** Instala no local padrão do sistema operacional.
+
+---
+
+## Canais (Versões)
+
+Para testar outras versões (Beta, Dev, Canary), edite [playwright.config.ts](playwright.config.ts):
+
+```typescript
+// Chrome Beta
+{ name: "chrome-beta", use: { ...devices["Desktop Chrome"], channel: "chrome-beta" } }
+
+// Edge Dev
+{ name: "edge-dev", use: { ...devices["Desktop Edge"], channel: "msedge-dev" } }
+```
+
+**Canais disponíveis:**
+
+| Chrome          | Edge            | Descrição        |
+| --------------- | --------------- | ---------------- |
+| `chrome`        | `msedge`        | Stable (padrão)  |
+| `chrome-beta`   | `msedge-beta`   | Beta             |
+| `chrome-dev`    | `msedge-dev`    | Dev              |
+| `chrome-canary` | `msedge-canary` | Canary (nightly) |
+
+---
+
+## Troubleshooting
+
+### Erro: "Browser not found" (branded-chrome/edge)
+
+```bash
+# Verifique se está instalado
+npx playwright install --list
+
+# Se não estiver, instale
+npx playwright install chrome   # ou msedge
+```
+
+### Versão do Playwright
+
+```bash
+npx playwright --version
+```
+
+### Instalar dependências do sistema (Linux)
+
+```bash
+npx playwright install-deps
+```
+
+### WebKit no Linux com erros
+
+WebKit funciona melhor em **Ubuntu 20.04+ LTS**. Outras distros podem ter bibliotecas faltando.
+
+### Layout não centralizado em modo desktop (headed)
+
+Ao abrir navegadores em modo desktop headed, o conteúdo pode não estar centralizado corretamente na janela.
+
+**Solução:**
+
+1. Abra DevTools (F12)
+2. Ative o modo responsivo (Ctrl+Shift+M ou Cmd+Shift+M)
+3. Ajuste o viewport para a resolução desejada
+
+Este comportamento está relacionado à emulação de viewport em modo headed. Veja: [Issue #33566](https://github.com/microsoft/playwright/issues/33566)
+
+---
+
+## Estrutura do Projeto
+
+| Navegador      | Tipo       | Engine | Versão | Instalação                                 |
+| -------------- | ---------- | ------ | ------ | ------------------------------------------ |
+| Chromium       | Playwright | Blink  | N+1    | `yarn setup`                               |
+| Google Chrome  | Branded    | Blink  | Stable | Sistema ou `npx playwright install chrome` |
+| Microsoft Edge | Branded    | Blink  | Stable | Sistema ou `npx playwright install msedge` |
+| Firefox        | Playwright | Gecko  | Latest | `yarn setup`                               |
+| WebKit         | Playwright | WebKit | Latest | `yarn setup`                               |
+
+---
+
+## Referências
+
+- [Browsers - Playwright Docs](https://playwright.dev/docs/browsers)
+- [Chromium vs Chrome/Edge - When to use](https://playwright.dev/docs/browsers#when-to-use-google-chrome--microsoft-edge-and-when-not-to)
+- [Chromium Headless Shell](https://developer.chrome.com/blog/chrome-headless-shell)
+- [Device Descriptors Source](https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/server/deviceDescriptorsSource.json)
