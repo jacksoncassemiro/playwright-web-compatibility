@@ -42,6 +42,40 @@ Documentação oficial: https://playwright.dev/docs/browsers
 
 ---
 
+## WebKit vs Safari Real
+
+### ⚠️ WebKit do Playwright NÃO é o Safari
+
+**O que é o WebKit do Playwright:**
+
+- Engine WebKit **modificada com patches do Playwright**
+- Executável customizado/compilado pelo time do Playwright
+- **NÃO é o Safari real** do macOS/iOS
+
+**Limitações:**
+
+- ❌ Não inclui extensões/features exclusivas do Safari
+- ❌ Pode ter diferenças de renderização e comportamento
+- ❌ APIs/codecs do Safari podem não estar disponíveis
+
+**Para que serve:**
+
+- ✅ **Aproximação** do Safari para quem não tem macOS/iOS
+- ✅ Detectar problemas básicos do WebKit em Windows/Linux
+- ✅ Desenvolvimento inicial antes de testes reais
+
+**⛔ Testes reais no Safari:**
+
+- **Safari Desktop:** Requer macOS com Safari instalado
+- **Safari Mobile:** Requer dispositivo iOS ou Simulador no macOS
+- Playwright **não oferece** canal `safari` como faz com Chrome/Edge
+
+**Conclusão:** Use o WebKit do Playwright como **ferramenta auxiliar**, mas sempre valide no Safari real antes de produção.
+
+**Ref:** https://playwright.dev/docs/browsers#webkit
+
+---
+
 ## Instalação Chrome/Edge Branded
 
 ### ✅ Se já está instalado no PC

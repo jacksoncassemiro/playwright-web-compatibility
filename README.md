@@ -8,9 +8,9 @@ Ferramenta para **abrir seu site em múltiplos navegadores** e inspecionar visua
 
 - ✅ Chromium (engine do Chrome, Edge, Brave, Opera)
 - ✅ Firefox
-- ✅ WebKit (Safari)
+- ✅ WebKit (aproximação do Safari - **não é o Safari real**)
 - ✅ Mobile Chrome (Android)
-- ✅ Mobile Safari (iOS)
+- ✅ Mobile Safari (iOS - simulação WebKit)
 
 ## 🚀 Setup
 
@@ -22,6 +22,8 @@ yarn setup
 
 **No Linux**, o comando `setup` já inclui `--with-deps` que instala dependências do sistema automaticamente.
 
+> **⚠️ WebKit ≠ Safari**: O WebKit do Playwright é uma engine modificada, **não é o Safari real**. Funciona como aproximação para quem não tem macOS/iOS. Sempre valide no Safari real antes de produção.
+>
 > **Nota**: WebKit no Linux funciona melhor no Ubuntu 20.04+ LTS. Em outras distros pode apresentar erros de bibliotecas faltando.
 
 ## ⚙️ Configuração
@@ -45,7 +47,7 @@ yarn chrome
 # Firefox
 yarn firefox
 
-# WebKit (Safari engine)
+# WebKit (aproximação do Safari - não é o Safari real)
 yarn safari
 ```
 

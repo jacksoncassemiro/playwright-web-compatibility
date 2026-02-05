@@ -35,7 +35,7 @@ export default defineConfig({
 			use: { ...devices["Desktop Firefox"] },
 		},
 
-		// Desktop - WebKit (Safari)
+		// Desktop - WebKit (aproximação do Safari - NÃO é o Safari real)
 		{
 			name: "webkit",
 			use: { ...devices["Desktop Safari"] },
