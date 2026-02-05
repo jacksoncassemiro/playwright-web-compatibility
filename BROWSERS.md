@@ -6,6 +6,18 @@ Documentação oficial: https://playwright.dev/docs/browsers
 
 ---
 
+## Engines de Navegador: Visão Geral
+
+| Engine               | Navegadores                                      | Disponível no Playwright   |
+| -------------------- | ------------------------------------------------ | -------------------------- |
+| **WebKit**           | Safari (macOS/iOS), **todos os navegadores iOS** | ✅ Sim (engine modificada) |
+| **Blink** (Chromium) | Chrome, Edge, Brave, Opera                       | ✅ Sim                     |
+| **Gecko**            | Firefox                                          | ✅ Sim                     |
+
+**Nota iOS:** Apple obriga WebKit em todos os navegadores iOS ([Guidelines 2.5.6](https://developer.apple.com/app-store/review/guidelines/#performance)).
+
+---
+
 ## Diferença: Chromium vs Chrome/Edge Branded
 
 ### Chromium (padrão - `yarn chrome`)
@@ -73,6 +85,31 @@ Documentação oficial: https://playwright.dev/docs/browsers
 **Conclusão:** Use o WebKit do Playwright como **ferramenta auxiliar**, mas sempre valide no Safari real antes de produção.
 
 **Ref:** https://playwright.dev/docs/browsers#webkit
+
+### 📱 Detalhes Técnicos: iOS e WebKit
+
+**Restrição da Apple (App Store Guidelines 2.5.6):**
+
+```
+"Apps that browse the web must use the appropriate WebKit framework"
+```
+
+**Consequência técnica:**
+
+| Navegador iOS | Engine Real    | Engine Alternativa Permitida |
+| ------------- | -------------- | ---------------------------- |
+| Safari        | WebKit         | N/A                          |
+| Chrome        | WebKit forçado | ❌ Chromium não permitido    |
+| Firefox       | WebKit forçado | ❌ Gecko não permitido       |
+| Edge          | WebKit forçado | ❌ Chromium não permitido    |
+
+**Implicação para testes:**
+
+- Renderização idêntica entre todos navegadores iOS
+- Bugs de CSS/JS afetam todos navegadores iOS igualmente
+- Única diferença: UI/UX do navegador (barra de endereço, menus)
+
+**Referência oficial:** [App Store Review Guidelines - 2.5.6](https://developer.apple.com/app-store/review/guidelines/#performance)
 
 ---
 

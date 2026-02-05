@@ -1,16 +1,45 @@
 # Playwright Web Compatibility
 
-**Inspecione seu site em diferentes navegadores e dispositivos usando o método [Joy of Code](https://joyofcode.xyz/test-your-site-in-every-browser).**
+**Reproduza e resolva bugs reportados por usuários de iOS quando você não tem acesso a dispositivos Apple.**
 
-## 🎯 O que é?
+## 🎯 Propósito Principal
 
-Ferramenta para **abrir seu site em múltiplos navegadores** e inspecionar visualmente o comportamento, layout e funcionalidades.
+### Problema que Resolve
 
-- ✅ Chromium (engine do Chrome, Edge, Brave, Opera)
-- ✅ Firefox
-- ✅ WebKit (aproximação do Safari - **não é o Safari real**)
-- ✅ Mobile Chrome (Android)
-- ✅ Mobile Safari (iOS - simulação WebKit)
+Usuários relatam bugs no **iOS** (iPhone/iPad) em navegadores como Chrome, Safari, Firefox ou Edge, mas o time **não tem dispositivos Apple** para reproduzir e corrigir.
+
+### Por que funciona?
+
+**Todos os navegadores no iOS usam WebKit** (regra da Apple - [veja diretrizes 2.5.6](https://developer.apple.com/app-store/review/guidelines/#:~:text=Apps%20that%20browse%20the%20web%20must%20use%20the%20appropriate%20WebKit%20framework)):
+
+- Chrome no iOS = WebKit
+- Firefox no iOS = WebKit
+- Edge no iOS = WebKit
+- Safari no iOS = WebKit
+
+**Resultado:** Bug no "Chrome do iPhone" é um bug de WebKit. Podemos usar o WebKit do Playwright para reproduzir.
+
+### Como Funciona
+
+1. 🐛 **Usuário relata:** "Site quebrado no Chrome/Safari do iPhone"
+2. 🔍 **Reproduzimos:** `yarn safari-m` (Mobile WebKit médio - iOS)
+3. 🛠️ **Diagnosticamos:** Inspecionamos o comportamento/layout visualmente
+4. ✅ **Corrigimos:** Ajustamos o código no projeto
+5. ✅ **Validamos:** Executamos novamente para confirmar
+
+### ⚠️ Limitação Conhecida
+
+O **WebKit do Playwright não é o Safari real** - é uma engine modificada com patches. Serve como **intermediário para reproduzir e corrigir bugs** quando não temos acesso a dispositivos Apple reais.
+
+---
+
+## 🌐 Outros Navegadores Disponíveis
+
+Estes navegadores vêm nativamente com o Playwright e estão disponíveis caso necessário:
+
+- **Chromium** → Desktop Chrome/Edge/Brave (Windows/Linux/Mac)
+- **Firefox** → Desktop e Android
+- **Chrome/Edge Branded** → Versões reais instaladas no sistema (opcional)
 
 ## 🚀 Setup
 
@@ -22,9 +51,18 @@ yarn setup
 
 **No Linux**, o comando `setup` já inclui `--with-deps` que instala dependências do sistema automaticamente.
 
-> **⚠️ WebKit ≠ Safari**: O WebKit do Playwright é uma engine modificada, **não é o Safari real**. Funciona como aproximação para quem não tem macOS/iOS. Sempre valide no Safari real antes de produção.
->
 > **Nota**: WebKit no Linux funciona melhor no Ubuntu 20.04+ LTS. Em outras distros pode apresentar erros de bibliotecas faltando.
+
+## � Guia Rápido: Qual comando usar?
+
+| Relato do Usuário   | Comando                 | Motivo                   |
+| ------------------- | ----------------------- | ------------------------ |
+| "Chrome no iPhone"  | `yarn safari-m/l/s/tab` | iOS = WebKit obrigatório |
+| "Safari no iPad"    | `yarn safari-tab`       | iPad = WebKit            |
+| "Firefox no iPhone" | `yarn safari-m/l/s`     | iOS força WebKit         |
+| "Edge do iPhone"    | `yarn safari-m/l/s`     | iOS = WebKit sempre      |
+| "Chrome Desktop"    | `yarn chrome`           | Chromium (Win/Linux/Mac) |
+| "Firefox Desktop"   | `yarn firefox`          | Gecko puro               |
 
 ## ⚙️ Configuração
 
